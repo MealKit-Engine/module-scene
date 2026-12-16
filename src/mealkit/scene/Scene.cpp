@@ -583,6 +583,9 @@ std::string systemsText(const std::vector<systems::Info>& list) {
     for (const systems::Info& info : list) {
         out += std::string("\nsystem ") + info.name + "\n";
         if (info.state) out += "component\n";
+        if (info.match) out += "match\n";
+        if (info.view) out += "view\n";
+        for (const char* kind : info.kinds) out += std::string("kind ") + kind + "\n";
         for (const char* event : info.events) out += std::string("event ") + event + "\n";
         for (const char* action : info.actions) out += std::string("action ") + action + "\n";
         for (const char* input : info.inputs) out += std::string("input ") + input + "\n";
