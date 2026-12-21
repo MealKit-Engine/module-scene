@@ -183,7 +183,10 @@ TEST_CASE(scene, scene_water) {
     const reflect::TypeInfo* type = scene::findType(scene::kTypeWater, nullptr);
     TEST_CHECK(type && (type->flags & reflect::kObjectArea) && !(type->flags & reflect::kObjectCosmetic));
     const scene::WaterFields f = scene::readObject<scene::WaterFields>(s.entities[1]);
-    TEST_CHECK(f.buoyancy == 2.0f && f.linearDrag == 1.0f && f.angularDrag == 0.05f);
+    TEST_CHECK(f.buoyancy == 2.0f && f.linearDrag == 1.0f && f.angularDrag == 0.05f && f.flow.x == 0.0f && f.flow.z == 0.0f);
+    pool.fields = {{"flow", "1.5 0 -0.5"}};
+    const scene::WaterFields g = scene::readObject<scene::WaterFields>(s.entities[1]);
+    TEST_CHECK(g.flow.x == 1.5f && g.flow.z == -0.5f);
     TEST_CHECK(!scene::visibleInGame(s.entities[1], nullptr));
     const scene::Bounds b = scene::areaBounds(s.entities[1]);
     TEST_CHECK(b.min.x == -3.0f && b.max.y == 0.0f && b.max.z == 4.0f);
