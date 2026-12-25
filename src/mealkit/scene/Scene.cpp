@@ -151,6 +151,14 @@ const std::vector<const reflect::TypeInfo*>& builtinTypes() {
         t.flags = b.flags;
         return t;
     }();
+    static const reflect::TypeInfo soundPortal = [] {
+        reflect::TypeInfo t = reflect::typeOf<SoundPortalFields>();
+        const reflect::TypeInfo b = makeBuiltin(kTypeSoundPortal, "Sound portal", reflect::kObjectArea | reflect::kObjectCosmetic); // size = box
+        t.name = b.name;
+        t.label = b.label;
+        t.flags = b.flags;
+        return t;
+    }();
     static const reflect::TypeInfo water = [] {
         reflect::TypeInfo t = reflect::typeOf<WaterFields>();
         const reflect::TypeInfo b = makeBuiltin(kTypeWater, "Water volume", reflect::kObjectArea); // size = box; read by the simulation
@@ -160,7 +168,7 @@ const std::vector<const reflect::TypeInfo*>& builtinTypes() {
         return t;
     }();
     static const std::vector<const reflect::TypeInfo*> list{&solid,      &decoration,    &spawn,   &probe,   &pointLight, &water,
-                                                            &reverbZone, &virtualCamera, &terrain, &scatter, &sprite, &tilemap, &path, &joint};
+                                                            &reverbZone, &soundPortal, &virtualCamera, &terrain, &scatter, &sprite, &tilemap, &path, &joint};
     return list;
 }
 

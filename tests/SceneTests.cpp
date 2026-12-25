@@ -168,6 +168,24 @@ TEST_CASE(scene, scene_reverb_zone) {
     TEST_CHECK(!scene::visibleInGame(s.entities[1], nullptr));
 }
 
+// Rooms of sound: the room name of a zone and the doors between rooms are view only too
+TEST_CASE(scene, scene_sound_rooms) {
+    scene::Scene s;
+    s.add(scene::kTypeSolid, "floor");
+    const u64 before = s.contentHash();
+    scene::Entity& hall = s.add(scene::kTypeReverbZone, "hall");
+    hall.fields = {{"room", "hall"}, {"wet", "0.5"}};
+    scene::Entity& door = s.add(scene::kTypeSoundPortal, "door");
+    door.scale = {1.0f, 2.0f, 0.1f};
+    TEST_CHECK(scene::readObject<scene::SoundPortalFields>(door).open == 1.0f);
+    door.fields = {{"open", "0.25"}};
+    TEST_CHECK(s.contentHash() == before);
+    const reflect::TypeInfo* type = scene::findType(scene::kTypeSoundPortal, nullptr);
+    TEST_CHECK(type && (type->flags & reflect::kObjectArea) && (type->flags & reflect::kObjectCosmetic));
+    TEST_CHECK(scene::readObject<scene::ReverbZoneFields>(s.entities[1]).room == "hall" && scene::readObject<scene::ReverbZoneFields>(s.entities[1]).wet == 0.5f);
+    TEST_CHECK(scene::readObject<scene::SoundPortalFields>(s.entities[2]).open == 0.25f && !scene::visibleInGame(s.entities[2], nullptr));
+}
+
 // Water volumes are areas the simulation reads: not drawn, fields read back, and in the content hash (peers must agree)
 TEST_CASE(scene, scene_water) {
     scene::Scene s;

@@ -27,6 +27,7 @@ inline constexpr const char* kTypePointLight = "point_light"; // point light (vi
 inline constexpr const char* kTypeVirtualCamera = "virtual_camera"; // virtual camera (view only, invisible in the game, fields are VirtualCameraFields, camera/Brain.h)
 inline constexpr const char* kTypeScatter = "scatter"; // scatter brush layer (view only, fields are ScatterFields, asset/Scatter.h; the object's own transform isn't used)
 inline constexpr const char* kTypeReverbZone = "reverb_zone"; // reverb area (view only, size = box, fields are ReverbZoneFields; audio::Engine::setReverbZones)
+inline constexpr const char* kTypeSoundPortal = "sound_portal"; // door or window between two rooms of sound (view only, size = box, SoundPortalFields)
 inline constexpr const char* kTypeTerrain = "terrain"; // heightmap terrain (colliding, fields are TerrainFields, asset/Terrain.h). size = the box the heights fill
 inline constexpr const char* kTypeSprite = "sprite"; // image in the world (view only, fields are SpriteFields, render/Sprites.h). color = tint
 
@@ -53,6 +54,13 @@ MEALKIT_STRUCT(ReverbZoneFields) {
     MEALKIT_FIELD(f32, wet, 0.35f, "Reverb amount (0..1)");
     MEALKIT_FIELD(f32, width, 1.0f, "Stereo width (0..1)");
     MEALKIT_FIELD(f32, fade, 0.8f, "Change time on entering/leaving (s)");
+    MEALKIT_FIELD(std::string, room, {}, "Room of sound (zones with the same name are one room; empty: reverb only)");
+};
+
+// Fields of sound portals: sound of the room in front reaches the room behind through the box, whose thinnest side is the way through.
+// Rooms are reverb zones with a room name; outside them is a room too. Games open and close one by its object name (audio::Engine::setPortalOpen)
+MEALKIT_STRUCT(SoundPortalFields) {
+    MEALKIT_FIELD(f32, open, 1.0f, "Open at start (0 closed .. 1 open)");
 };
 
 // Fields of water volumes (docs/DECISIONS.md 2026-12-21 "Water"): an axis-aligned box whose top face is the flat water surface (rotation
