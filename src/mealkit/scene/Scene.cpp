@@ -176,6 +176,14 @@ std::string animField(const Entity& e) {
     return {};
 }
 
+std::string surfaceField(const Entity& e) {
+    for (const auto& [key, value] : e.fields)
+        if (key == kSurfaceField) return value;
+    return {};
+}
+
+bool isCommonField(const std::string& name) { return name == kAnimField || name == kSurfaceField; }
+
 std::string terrainFile(const Entity& terrain) {
     for (const auto& [key, value] : terrain.fields)
         if (key == "heightmap") return value;
@@ -477,6 +485,7 @@ u64 Scene::contentHash(const TypeList* gameTypes) const {
                 const std::string top = path.substr(0, path.find_first_of(".["));
                 const reflect::FieldInfo* f = type->field(top.c_str());
                 if (f && (f->flags & reflect::kFieldView)) continue;
+                if (!f && path == kSurfaceField) continue; // floor material for sound. A kind that declares the name means its own field
             }
             h.bytes(path.data(), path.size() + 1);
             h.bytes(value.data(), value.size() + 1);
