@@ -2,6 +2,7 @@
 
 #include "mealkit/core/Hash.h"
 #include "mealkit/core/Log.h"
+#include "mealkit/core/SystemRegistry.h"
 #include "mealkit/core/TextFormat.h"
 #include "mealkit/platform/Paths.h"
 
