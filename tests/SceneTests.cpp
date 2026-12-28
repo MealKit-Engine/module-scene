@@ -143,6 +143,7 @@ TEST_CASE(scene, scene_hierarchy) {
     TEST_CHECK(scene::save(s, path));
     scene::Scene loaded;
     TEST_CHECK(scene::load(loaded, path));
+    TEST_CHECK(loaded.name == fileStem(path) && !loaded.name.empty() && scene::flattened(loaded).name == loaded.name); // files baked for the scene go by it
     TEST_CHECK(loaded.entities.size() == 3 && loaded.entities[0].parent == 0 && loaded.entities[2].parent == 2);
     TEST_CHECK(loaded.environment.post.exposure == -0.5f && loaded.environment.post.lut == "textures/grade warm.cube" &&
                loaded.environment.post.bloomTint.y == 0.5f && loaded.environment.post.toneMapping);

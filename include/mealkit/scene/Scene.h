@@ -307,6 +307,9 @@ struct Scene {
     std::vector<Entity> entities;
     Environment environment;
     u32 nextId = 1;
+    // File name without folder and extension of the file load() read ("arena" for scenes/arena.scene), empty for a scene made in code. Files
+    // baked for a scene are named after it (navmesh/<name>.navmesh, asset/SceneNavMesh.h). Not in the content hash
+    std::string name;
 
     Entity& add(const std::string& type, const std::string& name);
     Entity* find(u32 id);

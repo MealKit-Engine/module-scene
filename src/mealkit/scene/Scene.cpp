@@ -821,6 +821,7 @@ bool loadText(Scene& out, const std::string& path, const text::Format& format, s
             ent.parent = 0;
         }
     }
+    scene.name = fileStem(path);
     out = std::move(scene);
     return true;
 }
