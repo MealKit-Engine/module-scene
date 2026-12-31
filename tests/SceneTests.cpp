@@ -206,6 +206,10 @@ TEST_CASE(scene, scene_water) {
     pool.fields = {{"flow", "1.5 0 -0.5"}};
     const scene::WaterFields g = scene::readObject<scene::WaterFields>(s.entities[1]);
     TEST_CHECK(g.flow.x == 1.5f && g.flow.z == -0.5f);
+    TEST_CHECK(!g.surface); // scenes from before have a model there
+    const u64 current = s.contentHash();
+    pool.fields.push_back({"surface", "true"}); // the look isn't the peers' business
+    TEST_CHECK(s.contentHash() == current && scene::readObject<scene::WaterFields>(s.entities[1]).surface);
     TEST_CHECK(!scene::visibleInGame(s.entities[1], nullptr));
     const scene::Bounds b = scene::areaBounds(s.entities[1]);
     TEST_CHECK(b.min.x == -3.0f && b.max.y == 0.0f && b.max.z == 4.0f);
