@@ -79,6 +79,7 @@ const std::vector<const reflect::TypeInfo*>& builtinTypes() {
     static const reflect::TypeInfo spawn = makeBuiltin(kTypeSpawn, "Spawn point", reflect::kObjectMarker);
     static const reflect::TypeInfo probe =
         makeBuiltin(kTypeProbe, "Reflection probe", reflect::kObjectArea | reflect::kObjectCosmetic); // size = influence box
+    static const reflect::TypeInfo occluder = makeBuiltin(kTypeOccluder, "Occluder", reflect::kObjectArea | reflect::kObjectCosmetic); // size = box
     static const reflect::TypeInfo pointLight = [] { // a built-in kind with fields: reuses PointLightFields' description with only the name changed
         reflect::TypeInfo t = reflect::typeOf<PointLightFields>();
         const reflect::TypeInfo b = makeBuiltin(kTypePointLight, "Point light", reflect::kObjectMarker | reflect::kObjectCosmetic);
@@ -177,7 +178,7 @@ const std::vector<const reflect::TypeInfo*>& builtinTypes() {
         return t;
     }();
     static const std::vector<const reflect::TypeInfo*> list{&solid,      &decoration,    &spawn,   &probe,   &pointLight, &water,
-                                                            &reverbZone, &soundPortal, &virtualCamera, &terrain, &scatter, &sprite, &tilemap, &path, &joint, &postArea};
+                                                            &reverbZone, &soundPortal, &virtualCamera, &terrain, &scatter, &sprite, &tilemap, &path, &joint, &postArea, &occluder};
     return list;
 }
 
