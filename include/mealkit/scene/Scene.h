@@ -35,6 +35,7 @@ inline constexpr const char* kTypeSoundPortal = "sound_portal"; // door or windo
 inline constexpr const char* kTypePostArea = "post_area"; // post settings inside a box (view only, size = box, fields are PostAreaFields, render/SceneLights.h addPostAreas)
 inline constexpr const char* kTypeOccluder = "occluder"; // solid box inside a wall or building: what is wholly behind it isn't drawn (view only, size = box, render/SceneLights.h addSceneOccluders)
 inline constexpr const char* kTypeGiVolume = "gi_volume"; // bounced light in a box (view only, size = box, rotation ignored, fields are GiVolumeFields, render/SceneLights.h applyGiVolumes)
+inline constexpr const char* kTypeDecal = "decal"; // picture projected onto the surfaces inside its box, along its y axis (view only, size = box, fields are DecalFields, render/SceneDecals.h)
 inline constexpr const char* kTypeTerrain = "terrain"; // heightmap terrain (colliding, fields are TerrainFields, asset/Terrain.h). size = the box the heights fill
 inline constexpr const char* kTypeSprite = "sprite"; // image in the world (view only, fields are SpriteFields, render/Sprites.h). color = tint
 
@@ -88,6 +89,15 @@ MEALKIT_STRUCT(PostAreaFields) {
 // time, the smallest around the camera, else the nearest (High quality only)
 MEALKIT_STRUCT(GiVolumeFields) {
     MEALKIT_FIELD(f32, intensity, 1.0f, "Strength of the bounced light (0-4)");
+};
+
+// Fields of decals: the picture lies on the box's x/z plane and lands on every solid surface the box holds. Unlit, premultiplied alpha
+MEALKIT_STRUCT(DecalFields) {
+    MEALKIT_FIELD(std::string, image, {}, "Picture (PNG relative to assets)");
+    MEALKIT_FIELD(Color, tint, (Color::rgb(255, 255, 255)), "Tint");
+    MEALKIT_FIELD(f32, opacity, 1.0f, "Opacity (0..1)");
+    MEALKIT_FIELD(i32, order, 0, "Order (where decals overlap the higher one is on top)");
+    MEALKIT_FIELD(f32, fadeDistance, 0.0f, "Fades out at this distance from the camera (m, 0: never)");
 };
 
 // Fields of reverb zones: while the listener is inside the box (the smallest one if several), buses with reverb use these values
