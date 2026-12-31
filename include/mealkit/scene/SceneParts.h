@@ -86,7 +86,7 @@ inline PartCounts placeParts(systems::Runner& runner, systems::ComponentStore& s
         }
         for (const std::string& tag : tags) {
             if (!runner.listens(tag))
-                MEALKIT_WARN("%s '%s': no row in tables/flow.table has from '%s'", kind, e.name.c_str(), tag.c_str());
+                MEALKIT_INFO("%s '%s': no row in tables/flow.table has from '%s' (fine when only the game's code reads the tag)", kind, e.name.c_str(), tag.c_str());
             runner.tag(kind, *slot, tag);
         }
         ++*slot;
