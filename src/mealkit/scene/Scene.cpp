@@ -200,7 +200,13 @@ std::string surfaceField(const Entity& e) {
     return {};
 }
 
-bool isCommonField(const std::string& name) { return name == kAnimField || name == kSurfaceField; }
+std::string materialField(const Entity& e) {
+    for (const auto& [key, value] : e.fields)
+        if (key == kMaterialField) return value;
+    return {};
+}
+
+bool isCommonField(const std::string& name) { return name == kAnimField || name == kSurfaceField || name == kMaterialField; }
 
 std::string terrainFile(const Entity& terrain) {
     for (const auto& [key, value] : terrain.fields)
@@ -503,7 +509,8 @@ u64 Scene::contentHash(const TypeList* gameTypes) const {
                 const std::string top = path.substr(0, path.find_first_of(".["));
                 const reflect::FieldInfo* f = type->field(top.c_str());
                 if (f && (f->flags & reflect::kFieldView)) continue;
-                if (!f && path == kSurfaceField) continue; // floor material for sound. A kind that declares the name means its own field
+                // floor material for sound, chosen material for drawing. A kind that declares the name means its own field
+                if (!f && (path == kSurfaceField || path == kMaterialField)) continue;
             }
             h.bytes(path.data(), path.size() + 1);
             h.bytes(value.data(), value.size() + 1);

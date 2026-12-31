@@ -363,6 +363,22 @@ TEST_CASE(scene, scene_surface) {
                scene::surfaceField(target.entities[1]).empty());
 }
 
+// The chosen material is view only, like the floor material
+TEST_CASE(scene, scene_material) {
+    reflect::TypeInfo plain = reflect::typeOf<PlainKind>();
+    plain.name = "plain";
+    const scene::TypeList types{&plain};
+    scene::Scene s;
+    scene::Entity& e = s.add("plain", "crate");
+    e.fields = {{"weight", "2"}};
+    const u64 before = s.contentHash(&types);
+    e.fields.emplace_back("material", "models/props/paint.glb#red");
+    TEST_CHECK(s.contentHash(&types) == before && scene::materialField(e) == "models/props/paint.glb#red" && scene::isCommonField("material"));
+    TEST_CHECK(scene::readObject<PlainKind>(e).weight == 2.0f);
+    TEST_CHECK(log::recentLines().find("unknown field 'material'") == std::string::npos);
+    TEST_CHECK(scene::materialField(scene::Entity{}).empty());
+}
+
 MEALKIT_STRUCT(SceneKind) { MEALKIT_FIELD(f32, weight, 1.0f, "weight"); }; // object kind of the source line test
 
 TEST_CASE(scene, scene_source_line) {
