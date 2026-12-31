@@ -470,6 +470,23 @@ bool visibleInGame(const Entity& e, const TypeList* gameTypes) {
     return !type || !(type->flags & (reflect::kObjectMarker | reflect::kObjectArea));
 }
 
+Scene undrawnObjects(const Scene& scene, const TypeList* gameTypes) {
+    Scene out;
+    out.environment = scene.environment;
+    out.nextId = scene.nextId;
+    out.name = scene.name;
+    for (const Entity& e : scene.entities) {
+        if (visibleInGame(e, gameTypes)) continue;
+        const Transform world = worldTransform(scene, e);
+        Entity& copy = out.entities.emplace_back(e);
+        copy.parent = 0;
+        copy.position = world.position;
+        copy.rotation = world.rotation;
+        copy.scale = world.scale;
+    }
+    return out;
+}
+
 Bounds areaBounds(const Entity& e) {
     const Vec3 half = e.scale * 0.5f;
     return {e.position - half, e.position + half};
