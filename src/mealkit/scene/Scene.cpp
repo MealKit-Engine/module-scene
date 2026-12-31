@@ -177,8 +177,16 @@ const std::vector<const reflect::TypeInfo*>& builtinTypes() {
         t.flags = b.flags;
         return t;
     }();
+    static const reflect::TypeInfo giVolume = [] {
+        reflect::TypeInfo t = reflect::typeOf<GiVolumeFields>();
+        const reflect::TypeInfo b = makeBuiltin(kTypeGiVolume, "Global illumination volume", reflect::kObjectArea | reflect::kObjectCosmetic); // size = box
+        t.name = b.name;
+        t.label = b.label;
+        t.flags = b.flags;
+        return t;
+    }();
     static const std::vector<const reflect::TypeInfo*> list{&solid,      &decoration,    &spawn,   &probe,   &pointLight, &water,
-                                                            &reverbZone, &soundPortal, &virtualCamera, &terrain, &scatter, &sprite, &tilemap, &path, &joint, &postArea, &occluder};
+                                                            &reverbZone, &soundPortal, &virtualCamera, &terrain, &scatter, &sprite, &tilemap, &path, &joint, &postArea, &occluder, &giVolume};
     return list;
 }
 

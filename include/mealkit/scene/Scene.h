@@ -33,6 +33,7 @@ inline constexpr const char* kTypeReverbZone = "reverb_zone"; // reverb area (vi
 inline constexpr const char* kTypeSoundPortal = "sound_portal"; // door or window between two rooms of sound (view only, size = box, SoundPortalFields)
 inline constexpr const char* kTypePostArea = "post_area"; // post settings inside a box (view only, size = box, fields are PostAreaFields, render/SceneLights.h addPostAreas)
 inline constexpr const char* kTypeOccluder = "occluder"; // solid box inside a wall or building: what is wholly behind it isn't drawn (view only, size = box, render/SceneLights.h addSceneOccluders)
+inline constexpr const char* kTypeGiVolume = "gi_volume"; // bounced light in a box (view only, size = box, rotation ignored, fields are GiVolumeFields, render/SceneLights.h applyGiVolumes)
 inline constexpr const char* kTypeTerrain = "terrain"; // heightmap terrain (colliding, fields are TerrainFields, asset/Terrain.h). size = the box the heights fill
 inline constexpr const char* kTypeSprite = "sprite"; // image in the world (view only, fields are SpriteFields, render/Sprites.h). color = tint
 
@@ -80,6 +81,12 @@ MEALKIT_STRUCT(PostAreaFields) {
     MEALKIT_FIELD(f32, heightFogBase, 0.0f, "Height fog base height (m)");
     MEALKIT_FIELD(f32, heightFogFalloff, 0.5f, "Height fog falloff (per m above the base)");
     MEALKIT_FIELD(f32, heightFogMaxOpacity, 0.92f, "Height fog max opacity (0..1)");
+};
+
+// Fields of global illumination volumes: inside the box light bounces off surfaces (colored walls tint what is near them). The renderer lights one box at a
+// time, the smallest around the camera, else the nearest (High quality only)
+MEALKIT_STRUCT(GiVolumeFields) {
+    MEALKIT_FIELD(f32, intensity, 1.0f, "Strength of the bounced light (0-4)");
 };
 
 // Fields of reverb zones: while the listener is inside the box (the smallest one if several), buses with reverb use these values
