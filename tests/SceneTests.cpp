@@ -139,6 +139,8 @@ TEST_CASE(scene, scene_hierarchy) {
     s.environment.post.exposure = -0.5f; // post values too (unrelated to the content hash)
     s.environment.post.lut = "textures/grade warm.cube";
     s.environment.post.bloomTint = {1.0f, 0.5f, 0.25f};
+    TEST_CHECK(!s.environment.post.neutral); // a scene that says nothing looks as before
+    s.environment.post.neutral = true;
     const std::string path = executableDirectory() + "\\test_hierarchy.scene";
     TEST_CHECK(scene::save(s, path));
     scene::Scene loaded;
@@ -146,7 +148,7 @@ TEST_CASE(scene, scene_hierarchy) {
     TEST_CHECK(loaded.name == fileStem(path) && !loaded.name.empty() && scene::flattened(loaded).name == loaded.name); // files baked for the scene go by it
     TEST_CHECK(loaded.entities.size() == 3 && loaded.entities[0].parent == 0 && loaded.entities[2].parent == 2);
     TEST_CHECK(loaded.environment.post.exposure == -0.5f && loaded.environment.post.lut == "textures/grade warm.cube" &&
-               loaded.environment.post.bloomTint.y == 0.5f && loaded.environment.post.toneMapping);
+               loaded.environment.post.bloomTint.y == 0.5f && loaded.environment.post.toneMapping && loaded.environment.post.neutral);
     TEST_CHECK(loaded.contentHash() == [&] {
         s.entities[0].parent = 0;
         return s.contentHash();
