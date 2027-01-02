@@ -240,6 +240,9 @@ MEALKIT_STRUCT(ScatterFields) {
     MEALKIT_FIELD(f32, maxScale, 1.2f, "Largest size");
     MEALKIT_FIELD(bool, randomYaw, true, "Random rotation");
     MEALKIT_FIELD(f32, drawDistance, 120.0f, "Draw distance (m)");
+    // Written and read by MkRender only (its tool/PlaceRules.h): the game draws what is in `file`
+    MEALKIT_FIELD(std::string, rules, {}, "Placement rules (set in MkRender)");
+    MEALKIT_FIELD(std::string, placed, {}, "What the rules placed (.scatter relative to assets, written by MkRender)");
 };
 
 // Virtual camera body kinds (camera/Brain.h): how the camera position is decided from the follow target
